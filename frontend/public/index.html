@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#1e3a5f" />
+        <meta name="description" content="Freestays - Book hotels worldwide without commission fees. Your room is FREE - you only pay for meals!" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Freestays" />
+        
+        <!-- PWA Manifest -->
+        <link rel="manifest" href="/manifest.json" />
+        
+        <!-- App Icons -->
+        <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512x512.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192x192.png" />
+        <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
+        <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png" />
+        <link rel="apple-touch-icon" sizes="120x120" href="/icons/icon-128x128.png" />
+        
+        <!-- Splash screens for iOS -->
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        
+        <!-- Hide Emergent badge and show custom copyright -->
+        <style>
+            #emergent-badge, [id*="emergent-badge"], a[href*="emergent"] {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+        </style>
+        
+        <!--
+        manifest.json provides metadata used when your web app is installed on a
+        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+        -->
+        <!--
+        Notice the use of %PUBLIC_URL% in the tags above.
+        It will be replaced with the URL of the `public` folder during the build.
+        Only files inside the `public` folder can be referenced from the HTML.
+
+        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+        work correctly both with client-side routing and a non-root public URL.
+        Learn how to configure a non-root public URL by running `npm run build`.
+        -->
+        <title>Freestays - Commission-Free Hotel Booking</title>
+        
+        <!-- Google Maps API -->
+        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRaGjT7ucw9ovR1JVKPAYcIzwuxQaS5DY&libraries=places" async defer></script>
+        
+        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+        <!--
+        These two scripts have been added for the Visual Edits, please do not edit or remove them
+        -->
+        <script>
+            // Only load visual edit scripts when inside an iframe
+            if (window.self !== window.top) {
+                // Load debug monitor script
+                var debugMonitorScript = document.createElement('script');
+                debugMonitorScript.src = 'https://assets.emergent.sh/scripts/debug-monitor.js';
+                document.head.appendChild(debugMonitorScript);
+
+                // Configure Tailwind
+                window.tailwind = window.tailwind || {};
+                tailwind.config = {
+                    corePlugins: { preflight: false },
+                };
+
+                // Load Tailwind CDN
+                var tailwindScript = document.createElement('script');
+                tailwindScript.src = 'https://cdn.tailwindcss.com';
+                document.head.appendChild(tailwindScript);
+            }
+        </script>
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+        
+        <!-- Service Worker Registration -->
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(function(registration) {
+                            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                        })
+                        .catch(function(err) {
+                            console.log('ServiceWorker registration failed: ', err);
+                        });
+                });
+            }
+        </script>
+        <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+        <script>
+            // Custom copyright badge and remove Emergent badge
+            function setupCustomBadge() {
+                // Remove Emergent badge
+                document.querySelectorAll('[id*="emergent"], a[href*="emergent"], [class*="emergent"]').forEach(el => {
+                    el.style.display = 'none';
+                    el.remove();
+                });
+                document.querySelectorAll('a').forEach(a => {
+                    if (a.textContent && a.textContent.includes('Made with Emergent')) {
+                        a.style.display = 'none';
+                        a.remove();
+                    }
+                });
+                
+                // Create custom badge if not exists - ONLY on desktop (>768px)
+                if (!document.getElementById('travelar-copyright') && window.innerWidth > 768) {
+                    const badge = document.createElement('div');
+                    badge.id = 'travelar-copyright';
+                    badge.innerHTML = '© All rights reserved by TravelAR Group BV';
+                    badge.style.cssText = `
+                        display: flex !important;
+                        align-items: center !important;
+                        position: fixed !important;
+                        bottom: 20px;
+                        right: 20px;
+                        padding: 8px 14px;
+                        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+                        font-size: 11px !important;
+                        z-index: 40 !important;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+                        border-radius: 8px !important;
+                        background-color: #ffffff !important;
+                        border: 1px solid rgba(0, 0, 0, 0.1) !important;
+                        color: #666666 !important;
+                    `;
+                    document.body.appendChild(badge);
+                }
+                
+                // Remove badge on mobile
+                if (window.innerWidth <= 768) {
+                    const badge = document.getElementById('travelar-copyright');
+                    if (badge) badge.remove();
+                }
+            }
+            
+            // Handle resize
+            window.addEventListener('resize', () => {
+                const badge = document.getElementById('travelar-copyright');
+                if (window.innerWidth <= 768 && badge) {
+                    badge.remove();
+                } else if (window.innerWidth > 768 && !badge) {
+                    setupCustomBadge();
+                }
+            });
+            
+            // Run multiple times to ensure it catches everything
+            document.addEventListener('DOMContentLoaded', setupCustomBadge);
+            setTimeout(setupCustomBadge, 500);
+            setTimeout(setupCustomBadge, 1000);
+            setTimeout(setupCustomBadge, 2000);
+            setTimeout(setupCustomBadge, 3000);
+            setTimeout(setupCustomBadge, 5000);
+            
+            // Use MutationObserver to catch any future additions
+            const badgeObserver = new MutationObserver(setupCustomBadge);
+            if (document.body) {
+                badgeObserver.observe(document.body, { childList: true, subtree: true });
+            } else {
+                document.addEventListener('DOMContentLoaded', () => {
+                    badgeObserver.observe(document.body, { childList: true, subtree: true });
+                });
+            }
+        </script>
+        <script>
+            !(function (t, e) {
+                var o, n, p, r;
+                e.__SV ||
+                    ((window.posthog = e),
+                    (e._i = []),
+                    (e.init = function (i, s, a) {
+                        function g(t, e) {
+                            var o = e.split(".");
+                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                                (t[e] = function () {
+                                    t.push(
+                                        [e].concat(
+                                            Array.prototype.slice.call(
+                                                arguments,
+                                                0,
+                                            ),
+                                        ),
+                                    );
+                                });
+                        }
+                        ((p = t.createElement("script")).type =
+                            "text/javascript"),
+                            (p.crossOrigin = "anonymous"),
+                            (p.async = !0),
+                            (p.src =
+                                s.api_host.replace(
+                                    ".i.posthog.com",
+                                    "-assets.i.posthog.com",
+                                ) + "/static/array.js"),
+                            (r =
+                                t.getElementsByTagName(
+                                    "script",
+                                )[0]).parentNode.insertBefore(p, r);
+                        var u = e;
+                        for (
+                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                                u.people = u.people || [],
+                                u.toString = function (t) {
+                                    var e = "posthog";
+                                    return (
+                                        "posthog" !== a && (e += "." + a),
+                                        t || (e += " (stub)"),
+                                        e
+                                    );
+                                },
+                                u.people.toString = function () {
+                                    return u.toString(1) + ".people (stub)";
+                                },
+                                o =
+                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
+                                        " ",
+                                    ),
+                                n = 0;
+                            n < o.length;
+                            n++
+                        )
+                            g(u, o[n]);
+                        e._i.push([i, s, a]);
+                    }),
+                    (e.__SV = 1));
+            })(document, window.posthog || []);
+            posthog.init("phc_yJW1VjHGGwmCbbrtczfqqNxgBDbhlhOWcdzcIJEOTFE", {
+                api_host: "https://us.i.posthog.com",
+                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "summary": "Completed testing of Dark Mode toggle and Last Minute Deals bug fixes. All 15 backend API tests pass. Frontend tests confirm: 1) Last Minute Deals shows 9 hotels (not hardcoded to 3) matching admin setting, 2) Theme toggle visible when darkMode_enabled=true, 3) Theme toggle hidden when darkMode_enabled=false, 4) Admin UI Settings card with Dark Mode toggle works correctly, 5) b2c parameter isolation working (b2c=1 for last minute, b2c=0 for normal search).",
+  
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  
+  "passed_tests": [
+    "Backend: GET /api/settings/ui returns darkMode_enabled (public endpoint, no auth required)",
+    "Backend: darkMode_enabled is boolean type",
+    "Backend: Admin GET /api/admin/settings includes darkMode_enabled field",
+    "Backend: Admin can disable dark mode via PUT /api/admin/settings",
+    "Backend: Admin can enable dark mode via PUT /api/admin/settings",
+    "Backend: Admin settings endpoint requires authentication (401 without token)",
+    "Backend: GET /api/hotels/last-minute endpoint exists and returns 200",
+    "Backend: Last minute endpoint returns hotels array",
+    "Backend: Last minute returns correct count based on admin setting (9 hotels, not hardcoded to 3)",
+    "Backend: Last minute response has is_last_minute=true flag",
+    "Backend: Last minute response includes badge_text",
+    "Backend: b2c=1 (last minute) has is_last_minute=true",
+    "Backend: b2c=0 (normal search) has is_last_minute=false",
+    "Backend: b2c=1 and b2c=0 return different result sets (9 vs 93 hotels)",
+    "Backend: Admin settings include last_minute_count field",
+    "Frontend: Theme toggle (data-testid='theme-toggle') visible when darkMode_enabled=true",
+    "Frontend: Theme toggle hidden from DOM when darkMode_enabled=false",
+    "Frontend: Last Minute Deals section shows 9 hotel cards (matches admin setting)",
+    "Frontend: Admin Settings tab has UI Settings card",
+    "Frontend: UI Settings card has Dark Mode toggle with ENABLED/DISABLED states",
+    "Frontend: Dark Mode toggle updates setting successfully (shows success toast)"
+  ],
+  
+  "test_report_links": [
+    "/app/tests/test_dark_mode_last_minute.py",
+    "/app/test_reports/pytest/pytest_dark_mode_last_minute.xml"
+  ],
+  
+  "action_items": [],
+  
+  "critical_code_review_comments": [
+    "ThemeProvider correctly fetches darkMode_enabled from /api/settings/ui on mount",
+    "ThemeToggle component returns null when darkModeEnabled=false (correctly hides toggle)",
+    "LastMinuteDeals component no longer has .slice(0,3) - displays all hotels from backend",
+    "Backend /api/hotels/last-minute respects last_minute_count admin setting",
+    "Backend correctly uses b2c=1 for last minute and b2c=0 for normal search",
+    "Admin UI Settings card properly toggles darkMode_enabled setting"
+  ],
+  
+  "updated_files": [
+    "/app/tests/test_dark_mode_last_minute.py"
+  ],
+  
+  "success_rate": {
+    "backend": "100% (15/15 tests passed)",
+    "frontend": "100% (all UI tests passed)"
+  },
+  
+  "test_credentials": {
+    "admin": "rob.ozinga@freestays.eu / Barneveld2026!@"
+  },
+  
+  "seed_data_creation": "None - using existing data",
+  
+  "retest_needed": false,
+  
+  "should_main_agent_self_test": false,
+  
+  "context_for_next_testing_agent": "Dark Mode toggle and Last Minute Deals features are fully implemented and tested. Key features: 1) Public /api/settings/ui endpoint returns darkMode_enabled without auth, 2) ThemeToggle component conditionally renders based on darkModeEnabled state, 3) Admin UI Settings card in Settings tab allows toggling dark mode, 4) LastMinuteDeals component displays all hotels from backend (no .slice(0,3)), 5) b2c parameter isolation working correctly. Admin setting last_minute_count=9, darkMode_enabled=true."
+}

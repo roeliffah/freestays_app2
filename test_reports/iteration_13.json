@@ -1,0 +1,84 @@
+{
+  "summary": "Completed comprehensive testing of Last Minute section and Newsletter management features. All 18 backend API tests pass (100%). Frontend tests confirm: Last Minute section shows real hotels from Sunhotels API (no demo_ prefix), Newsletter tab is visible and fully functional in admin panel.",
+  
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  
+  "passed_tests": [
+    "Backend: GET /api/hotels/last-minute returns 200",
+    "Backend: Last minute returns hotels array",
+    "Backend: Last minute has has_real_offers flag (boolean)",
+    "Backend: Last minute hotels have no demo_ prefix in hotel_id",
+    "Backend: Last minute response has correct structure (hotels, total, is_last_minute, check_in, check_out, has_real_offers)",
+    "Backend: Last minute hotels have Sunhotels images (not Unsplash fallbacks)",
+    "Backend: POST /api/newsletter/subscribe works with valid email",
+    "Backend: POST /api/newsletter/subscribe handles duplicate gracefully",
+    "Backend: DELETE /api/newsletter/unsubscribe works",
+    "Backend: GET /api/admin/newsletter/subscribers returns subscribers list (requires auth)",
+    "Backend: GET /api/admin/newsletter/subscribers returns 401 without auth",
+    "Backend: GET /api/admin/newsletter/logs returns send history (requires auth)",
+    "Backend: GET /api/admin/newsletter/logs returns 401 without auth",
+    "Backend: PUT /api/admin/users/{id}/newsletter returns 401 without auth",
+    "Backend: POST /api/admin/newsletter/test returns 401 without auth",
+    "Backend: POST /api/admin/newsletter/send returns 401 without auth",
+    "Backend: POST /api/admin/newsletter/test validates required fields",
+    "Backend: PUT /api/admin/users/{id}/newsletter returns 404 for non-existent user",
+    "Frontend: Last Minute page shows real hotels from Sunhotels (Avenue Hotel Amsterdam, A-Train Hotel, Adagio Amsterdam City South)",
+    "Frontend: Last Minute hotels have Sunhotels images (not Unsplash)",
+    "Frontend: Last Minute hotels have 'Last Minute' and 'Save 30%' badges",
+    "Frontend: Admin Newsletter tab is visible after 'Surveys & Feedback' tab",
+    "Frontend: Newsletter tab shows stats cards (Newsletter Subscribers, User Subscribers, Campaigns Sent, Total Emails Sent)",
+    "Frontend: Compose Newsletter section has Subject and Content fields",
+    "Frontend: Newsletter Image upload option available",
+    "Frontend: 'Include Last Minute deals in newsletter' checkbox present and checked by default",
+    "Frontend: 'Send Test to info@freestays.eu' button present and functional",
+    "Frontend: 'Send to All Subscribers' button present (green)",
+    "Frontend: Newsletter Subscribers list shows subscribers with Active badges",
+    "Frontend: User Newsletter Subscriptions section present"
+  ],
+  
+  "test_report_links": [
+    "/app/tests/test_newsletter_lastminute.py",
+    "/app/test_reports/pytest/pytest_newsletter_lastminute.xml"
+  ],
+  
+  "action_items": [],
+  
+  "critical_code_review_comments": [
+    "Last Minute API correctly filters out demo_ hotels using: real_hotels = [h for h in hotels if not str(h.get('hotel_id', '')).startswith('demo_')]",
+    "has_real_offers flag correctly set based on len(all_hotels) > 0",
+    "Newsletter subscribe endpoint properly handles duplicates",
+    "Admin newsletter endpoints correctly verify authentication",
+    "Newsletter compose form validates subject and content before enabling send buttons",
+    "Include Last Minute checkbox correctly passes include_last_minute flag to API"
+  ],
+  
+  "updated_files": [
+    "/app/tests/test_newsletter_lastminute.py"
+  ],
+  
+  "success_rate": {
+    "backend": "100% (18/18 tests passed)",
+    "frontend": "100% (all UI tests passed)"
+  },
+  
+  "test_credentials": {
+    "admin": "rob.ozinga@freestays.eu / Barneveld2026!@"
+  },
+  
+  "seed_data_creation": "Created test newsletter subscribers during backend testing (test_*.example.com emails)",
+  
+  "retest_needed": false,
+  
+  "should_main_agent_self_test": false,
+  
+  "context_for_next_testing_agent": "Last Minute section and Newsletter management fully implemented and tested. Key findings: 1) Last Minute API returns only real Sunhotels hotels (hotel_ids: 4056, 411129, 411130), no demo_ prefix. 2) has_real_offers flag works correctly. 3) Hotels have real Sunhotels images. 4) Newsletter tab visible in admin panel after 'Surveys & Feedback'. 5) Newsletter compose, test send, and send to all functionality working. 6) 3 newsletter subscribers currently active. 7) If no last minute offers available, 'no offers' card with newsletter subscribe form would be shown (not currently triggered as real offers exist)."
+}

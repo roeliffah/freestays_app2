@@ -1,0 +1,1514 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+@layer base {
+    :root {
+        --background: 40 15% 98%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 217 91% 40%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 14% 96%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 220 14% 96%;
+        --muted-foreground: 220 9% 46%;
+        --accent: 160 84% 39%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 220 13% 91%;
+        --input: 220 13% 91%;
+        --ring: 217 91% 40%;
+        --radius: 0.75rem;
+        
+        /* Custom properties for premium look */
+        --gold: 43 74% 49%;
+        --gold-foreground: 0 0% 100%;
+        --success: 160 84% 39%;
+        --success-foreground: 0 0% 100%;
+    }
+    .dark {
+        --background: 222 47% 5%;
+        --foreground: 210 40% 98%;
+        --card: 222 47% 7%;
+        --card-foreground: 210 40% 98%;
+        --popover: 222 47% 7%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 217 91% 60%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 217 33% 17%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 217 33% 17%;
+        --muted-foreground: 215 20% 65%;
+        --accent: 160 84% 45%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 63% 31%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 217 33% 17%;
+        --input: 217 33% 17%;
+        --ring: 217 91% 60%;
+        
+        /* Custom properties for premium look */
+        --gold: 43 74% 49%;
+        --gold-foreground: 0 0% 100%;
+        --success: 160 84% 45%;
+        --success-foreground: 0 0% 100%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', serif;
+        @apply tracking-tight;
+    }
+    /* Global smooth transitions */
+    button, a, input, select, textarea {
+        @apply transition-all duration-200;
+    }
+    /* Focus visible for accessibility */
+    :focus-visible {
+        @apply outline-none ring-2 ring-primary/50 ring-offset-2 ring-offset-background;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(var(--secondary));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+}
+
+/* Glassmorphism utility */
+.glass {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(6, 78, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hero gradient overlay */
+.hero-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+}
+
+/* Card hover effect */
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(6, 78, 59, 0.15);
+}
+
+/* Button press effect */
+.btn-press:active {
+    transform: scale(0.98);
+}
+
+/* Savings badge pulse */
+@keyframes savings-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(163, 230, 53, 0);
+    }
+}
+
+.savings-badge {
+    animation: savings-pulse 2s infinite;
+}
+
+/* Star rating */
+.star-filled {
+    color: #FBBF24;
+}
+
+.star-empty {
+    color: #D1D5DB;
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--secondary)) 50%, hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Font utilities */
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-sans {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Input focus ring */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: hsl(var(--primary) / 0.2);
+}
+
+/* Custom checkbox */
+input[type="checkbox"] {
+    accent-color: hsl(var(--primary));
+}
+
+/* Date picker customization */
+.rdp {
+    --rdp-cell-size: 40px;
+    --rdp-accent-color: hsl(var(--primary));
+    --rdp-background-color: hsl(var(--accent) / 0.2);
+}
+
+/* Toast customization */
+[data-sonner-toaster] {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* ==================== WORLD-CLASS UI/UX ENHANCEMENTS ==================== */
+
+/* Entrance Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(163, 230, 53, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(163, 230, 53, 0.6);
+    }
+}
+
+/* Animation Classes */
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fadeInScale {
+    animation: fadeInScale 0.5s ease-out forwards;
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Staggered Animation Delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* Enhanced Card Hover */
+.card-premium {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.card-premium:hover::before {
+    transform: translateX(100%);
+}
+
+.card-premium:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(6, 78, 59, 0.2);
+}
+
+/* Enhanced Button Styles */
+.btn-primary-enhanced {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-enhanced::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-primary-enhanced:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary-enhanced:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(6, 78, 59, 0.3);
+}
+
+/* Image Hover Effects */
+.img-zoom {
+    overflow: hidden;
+}
+
+.img-zoom img {
+    transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.img-zoom:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.05);
+}
+
+/* Text Gradient */
+.text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Badge Animations */
+.badge-animated {
+    position: relative;
+    overflow: hidden;
+}
+
+.badge-animated::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255,255,255,0.3) 50%,
+        transparent 100%
+    );
+    transform: rotate(45deg);
+    animation: badge-shine 3s infinite;
+}
+
+@keyframes badge-shine {
+    0% { left: -100%; }
+    20%, 100% { left: 100%; }
+}
+
+/* Input Focus Animation */
+.input-focus-animated:focus {
+    animation: input-glow 0.3s ease forwards;
+}
+
+@keyframes input-glow {
+    from {
+        box-shadow: 0 0 0 0 hsl(var(--primary) / 0.3);
+    }
+    to {
+        box-shadow: 0 0 0 4px hsl(var(--primary) / 0.1);
+    }
+}
+
+/* Price Display Animation */
+.price-highlight {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.price-highlight:hover {
+    transform: scale(1.1);
+    color: hsl(var(--primary));
+}
+
+/* Savings Tag Animation */
+.savings-tag {
+    position: relative;
+    overflow: hidden;
+}
+
+.savings-tag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: savings-shimmer 2s infinite;
+}
+
+@keyframes savings-shimmer {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+}
+
+/* Hero Section Enhancements */
+.hero-title {
+    text-shadow: 0 2px 30px rgba(0,0,0,0.2);
+}
+
+.hero-search-box {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.hero-search-box:hover {
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Destination Card Premium */
+.destination-card {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.destination-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.7) 100%);
+    transition: opacity 0.3s ease;
+}
+
+.destination-card:hover::after {
+    background: linear-gradient(180deg, transparent 20%, rgba(6, 78, 59, 0.8) 100%);
+}
+
+/* Scroll Reveal */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Loading States */
+.loading-spinner {
+    border: 3px solid hsl(var(--muted));
+    border-top-color: hsl(var(--primary));
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Touch Feedback */
+@media (hover: none) {
+    .card-hover:active {
+        transform: scale(0.98);
+    }
+    
+    .btn-primary-enhanced:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Page Transition */
+.page-transition-enter {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.3s ease;
+}
+
+.page-transition-exit {
+    opacity: 1;
+}
+
+.page-transition-exit-active {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+
+/* ==================== WORLD-CLASS PREMIUM UI ENHANCEMENTS ==================== */
+
+/* Gradient Text */
+.text-gradient-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Premium Glass Effect */
+.glass-premium {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Floating Animation Enhanced */
+@keyframes float-enhanced {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-15px) rotate(1deg);
+    }
+    75% {
+        transform: translateY(-5px) rotate(-1deg);
+    }
+}
+
+.animate-float-enhanced {
+    animation: float-enhanced 6s ease-in-out infinite;
+}
+
+/* Pulse Glow Enhanced */
+@keyframes pulse-glow-enhanced {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(163, 230, 53, 0.4), 0 0 40px rgba(163, 230, 53, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(163, 230, 53, 0.6), 0 0 80px rgba(163, 230, 53, 0.4);
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow-enhanced 2s ease-in-out infinite;
+}
+
+/* Gradient Border */
+.gradient-border {
+    position: relative;
+    background: white;
+    border-radius: 1.5rem;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    border-radius: inherit;
+    z-index: -1;
+    background-size: 200% 200%;
+    animation: gradient-move 3s ease infinite;
+}
+
+@keyframes gradient-move {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Ripple Effect */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+.ripple:active::after {
+    transform: scale(0, 0);
+    opacity: 1;
+    transition: 0s;
+}
+
+/* Shine Effect on Hover */
+.shine-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 100%
+    );
+    transition: left 0.5s ease;
+}
+
+.shine-effect:hover::before {
+    left: 100%;
+}
+
+/* Premium Card Shadow */
+.shadow-premium {
+    box-shadow: 
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 20px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-premium-hover:hover {
+    box-shadow: 
+        0 10px 20px -5px rgba(6, 78, 59, 0.15),
+        0 25px 50px -12px rgba(6, 78, 59, 0.25);
+}
+
+/* Text Underline Animation */
+.underline-animated {
+    position: relative;
+}
+
+.underline-animated::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: hsl(var(--primary));
+    transition: width 0.3s ease;
+}
+
+.underline-animated:hover::after {
+    width: 100%;
+}
+
+/* Smooth Scroll Behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection Styling */
+::selection {
+    background: hsl(var(--primary) / 0.2);
+    color: hsl(var(--primary));
+}
+
+/* Focus Visible Styling */
+:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .hero-search-box {
+        backdrop-filter: blur(10px);
+    }
+    
+    .animate-fadeInUp {
+        animation-duration: 0.4s;
+    }
+    
+    .card-hover:hover {
+        transform: none;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== PREMIUM UI ENHANCEMENTS ==================== */
+
+/* Gradient text effect */
+.gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Shine effect on cards */
+.shine-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-effect::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+    );
+    transform: rotate(30deg);
+    transition: transform 0.5s ease;
+    pointer-events: none;
+}
+
+.shine-effect:hover::after {
+    transform: rotate(30deg) translateX(100%);
+}
+
+/* Price highlight animation */
+@keyframes priceHighlight {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.price-highlight:hover {
+    animation: priceHighlight 0.3s ease;
+}
+
+/* Booking success confetti background */
+@keyframes confetti {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+.confetti-bg {
+    background-image: 
+        radial-gradient(circle, hsl(var(--accent) / 0.3) 2px, transparent 2px),
+        radial-gradient(circle, hsl(var(--primary) / 0.3) 2px, transparent 2px);
+    background-size: 40px 40px, 60px 60px;
+    background-position: 0 0, 30px 30px;
+    animation: confetti 3s linear infinite;
+}
+
+/* Enhanced button styles */
+.btn-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, hsl(var(--accent)), hsl(var(--primary)), hsl(var(--accent)));
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    filter: blur(8px);
+}
+
+.btn-glow:hover::before {
+    opacity: 1;
+}
+
+/* Floating label animation */
+.floating-label {
+    position: relative;
+}
+
+.floating-label input:focus + label,
+.floating-label input:not(:placeholder-shown) + label {
+    transform: translateY(-100%) scale(0.85);
+    color: hsl(var(--primary));
+}
+
+/* Stats counter animation */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stats-animate {
+    animation: countUp 0.6s ease-out forwards;
+}
+
+/* Image reveal effect */
+.img-reveal {
+    position: relative;
+    overflow: hidden;
+}
+
+.img-reveal img {
+    transition: transform 0.5s ease;
+}
+
+.img-reveal:hover img {
+    transform: scale(1.08);
+}
+
+/* Testimonial card styling */
+.testimonial-card {
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    font-size: 80px;
+    font-family: 'Playfair Display', serif;
+    color: hsl(var(--primary) / 0.1);
+    line-height: 1;
+}
+
+/* Hotel card star animation */
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.star-twinkle:hover .star-icon {
+    animation: starTwinkle 0.5s ease-in-out;
+}
+
+/* Smooth page transitions */
+.page-transition-enter {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.3s ease-out;
+}
+
+/* Search input enhancement */
+.search-input-enhanced {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.search-input-enhanced:focus {
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: 0 0 0 4px hsl(var(--primary) / 0.1);
+}
+
+/* Price comparison visual */
+.price-compare-bar {
+    position: relative;
+    height: 8px;
+    background: linear-gradient(90deg, hsl(var(--accent)) var(--savings-percent, 0%), hsl(var(--destructive) / 0.3) var(--savings-percent, 0%));
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* CTA pulse ring */
+@keyframes ctaPulse {
+    0% {
+        box-shadow: 0 0 0 0 hsl(var(--accent) / 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 15px hsl(var(--accent) / 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 hsl(var(--accent) / 0);
+    }
+}
+
+.cta-pulse {
+    animation: ctaPulse 2s infinite;
+}
+
+/* Badge bounce */
+@keyframes badgeBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(-3px);
+    }
+    75% {
+        transform: translateY(3px);
+    }
+}
+
+.badge-bounce:hover {
+    animation: badgeBounce 0.4s ease;
+}
+
+/* ==================== DARK MODE ENHANCEMENTS ==================== */
+
+/* Dark mode glass effect */
+.dark .glass {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode header */
+.dark header.glass {
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Dark mode cards */
+.dark .card-hover:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark mode hero overlay */
+.dark .hero-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+/* Dark mode search box */
+.dark .hero-search-box {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode savings badge */
+.dark .savings-badge {
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+}
+
+@keyframes dark-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+    }
+}
+
+.dark .savings-badge {
+    animation: dark-pulse 2s infinite;
+}
+
+/* Dark mode gradient text */
+.dark .gradient-text {
+    background: linear-gradient(135deg, hsl(210 80% 65%) 0%, hsl(145 60% 55%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Dark mode skeleton loading */
+.dark .skeleton {
+    background: linear-gradient(90deg, hsl(210 30% 12%) 25%, hsl(210 30% 18%) 50%, hsl(210 30% 12%) 75%);
+    background-size: 200% 100%;
+}
+
+/* Dark mode input fields */
+.dark input, 
+.dark select, 
+.dark textarea {
+    background: hsl(210 30% 10%);
+    border-color: hsl(210 30% 20%);
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+    border-color: hsl(210 80% 55%);
+    box-shadow: 0 0 0 3px hsl(210 80% 55% / 0.2);
+}
+
+/* Dark mode buttons */
+.dark .btn-glow::before {
+    background: linear-gradient(45deg, hsl(145 60% 50%), hsl(210 80% 55%), hsl(145 60% 50%));
+}
+
+/* Dark mode CTA pulse */
+@keyframes darkCtaPulse {
+    0% {
+        box-shadow: 0 0 0 0 hsl(145 60% 50% / 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px hsl(145 60% 50% / 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 hsl(145 60% 50% / 0);
+    }
+}
+
+.dark .cta-pulse {
+    animation: darkCtaPulse 2s infinite;
+}
+
+/* Dark mode testimonial card */
+.dark .testimonial-card::before {
+    color: hsl(210 80% 55% / 0.15);
+}
+
+/* Dark mode selection */
+.dark ::selection {
+    background: hsl(210 80% 55% / 0.3);
+    color: hsl(210 80% 75%);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: hsl(210 30% 10%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: hsl(210 30% 25%);
+    border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: hsl(210 30% 35%);
+}
+
+/* Dark mode shine effect */
+.dark .shine-effect::after {
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 100%
+    );
+}
+
+/* Dark mode price comparison */
+.dark .price-compare-bar {
+    background: linear-gradient(90deg, hsl(145 60% 40%) var(--savings-percent, 0%), hsl(0 62% 25% / 0.5) var(--savings-percent, 0%));
+}
+
+/* Dark mode badges */
+.dark .badge-bounce:hover {
+    filter: brightness(1.1);
+}
+
+/* Dark mode popovers and dialogs */
+.dark [data-radix-popper-content-wrapper] {
+    --popover-bg: hsl(210 30% 10%);
+}
+
+/* Smooth theme transition */
+*, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Preserve animations during theme change */
+.animate-fadeInUp,
+.animate-fadeInScale,
+.animate-slideInRight,
+.animate-float,
+.animate-pulse-glow,
+.savings-badge,
+.cta-pulse {
+    transition: none;
+}
+
+
+/* Confetti Animation */
+@keyframes confetti {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.animate-confetti {
+    animation: confetti 3s ease-out forwards;
+}
+
+/* Gradient Text Animation */
+@keyframes gradient {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+}
+
+/* Cookie Banner Slide In */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-slideInUp {
+    animation: slideInUp 0.4s ease-out forwards;
+}
+
+
+/* ==================== OPTION C: PREMIUM GLOBAL POLISH ==================== */
+
+/* Premium Button Styles */
+.btn-premium {
+    @apply relative overflow-hidden font-medium transition-all duration-300;
+    @apply hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:shadow-md;
+}
+
+.btn-premium::before {
+    content: '';
+    @apply absolute inset-0 bg-white/20 translate-x-[-100%] skew-x-12;
+    transition: transform 0.5s ease;
+}
+
+.btn-premium:hover::before {
+    transform: translateX(100%) skewX(-12deg);
+}
+
+/* Gold Button for Freestays Pass */
+.btn-gold {
+    @apply bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 text-white;
+    @apply font-semibold shadow-lg shadow-amber-500/25;
+    @apply hover:shadow-xl hover:shadow-amber-500/30;
+    background-size: 200% 100%;
+    animation: shimmer-gold 3s ease infinite;
+}
+
+@keyframes shimmer-gold {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Premium Card Styles */
+.card-glass {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl;
+    @apply border border-white/20 dark:border-slate-700/50;
+    @apply shadow-xl shadow-black/5;
+}
+
+.card-elevated {
+    @apply bg-card rounded-2xl border border-border/50;
+    @apply shadow-card transition-all duration-300;
+    @apply hover:shadow-card-hover hover:-translate-y-1;
+}
+
+/* Image Overlay Gradient */
+.img-overlay {
+    @apply relative overflow-hidden;
+}
+
+.img-overlay::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 60%);
+}
+
+.img-overlay-full::after {
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
+}
+
+/* Smooth Page Transitions */
+.page-enter {
+    @apply opacity-0 translate-y-4;
+}
+
+.page-enter-active {
+    @apply opacity-100 translate-y-0 transition-all duration-500 ease-out;
+}
+
+/* Price Tag Styles */
+.price-tag {
+    @apply inline-flex items-center gap-1 font-bold;
+}
+
+.price-tag-free {
+    @apply text-emerald-600 dark:text-emerald-400;
+}
+
+.price-tag-discount {
+    @apply text-amber-600 dark:text-amber-400;
+}
+
+/* Badge Styles */
+.badge-success {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300;
+}
+
+.badge-gold {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-gradient-to-r from-amber-100 to-yellow-100 text-amber-800;
+    @apply dark:from-amber-900/50 dark:to-yellow-900/50 dark:text-amber-300;
+}
+
+.badge-premium {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+    @apply bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-md shadow-amber-500/20;
+}
+
+/* Section Dividers */
+.section-divider {
+    @apply w-full h-px bg-gradient-to-r from-transparent via-border to-transparent;
+}
+
+/* Hover Scale Effects */
+.hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+}
+
+.hover-scale-sm {
+    @apply transition-transform duration-300 hover:scale-[1.02];
+}
+
+/* Link Underline Animation */
+.link-underline {
+    @apply relative;
+}
+
+.link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+}
+
+.link-underline:hover::after {
+    @apply w-full;
+}
+
+/* Smooth Scrollbar */
+.scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+}
+
+/* Loading Dots Animation */
+.loading-dots {
+    @apply inline-flex gap-1;
+}
+
+.loading-dots span {
+    @apply w-2 h-2 rounded-full bg-current;
+    animation: loading-dot 1.4s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes loading-dot {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Notification Dot */
+.notification-dot {
+    @apply absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full;
+    @apply border-2 border-background;
+}
+
+.notification-dot-pulse {
+    @apply animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75;
+}
+
+/* Trust Badge */
+.trust-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full;
+    @apply bg-slate-100 dark:bg-slate-800 text-sm font-medium;
+    @apply border border-slate-200 dark:border-slate-700;
+}
+
+/* Value Proposition Highlight */
+.value-highlight {
+    @apply relative inline-block;
+}
+
+.value-highlight::after {
+    content: '';
+    @apply absolute bottom-1 left-0 w-full h-3 -z-10 opacity-30;
+    @apply bg-gradient-to-r from-amber-400 to-yellow-400;
+}
+
+/* Smooth Image Loading */
+.img-smooth {
+    @apply transition-opacity duration-500;
+}
+
+.img-smooth[data-loaded="false"] {
+    @apply opacity-0;
+}
+
+.img-smooth[data-loaded="true"] {
+    @apply opacity-100;
+}
+
+/* Focus Ring Enhancement */
+.focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2;
+}
+
+/* Glassmorphism Enhancement */
+.glass-premium {
+    @apply bg-white/70 dark:bg-slate-900/70;
+    @apply backdrop-blur-xl backdrop-saturate-150;
+    @apply border border-white/30 dark:border-slate-700/50;
+    @apply shadow-2xl shadow-black/10;
+}
+
+/* Text Shadow for Hero */
+.text-shadow {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.text-shadow-lg {
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* Gradient Border */
+.gradient-border {
+    @apply relative;
+}
+
+.gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl p-[1px];
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Responsive Container */
+.container-premium {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Section Spacing */
+.section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+}
+
+/* Subtle Animation on Scroll (use with JS) */
+.reveal-on-scroll {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+}
+
+.reveal-on-scroll.revealed {
+    @apply opacity-100 translate-y-0;
+}
+
+/* Search Input Premium */
+.search-input-premium {
+    @apply h-14 pl-12 pr-4 rounded-full;
+    @apply bg-white dark:bg-slate-900;
+    @apply border-0 shadow-lg shadow-black/5;
+    @apply focus:shadow-xl focus:shadow-primary/10;
+    @apply text-base placeholder:text-muted-foreground;
+}
+
+/* Star Rating */
+.star-rating {
+    @apply inline-flex items-center gap-0.5;
+}
+
+.star-rating .star {
+    @apply w-4 h-4 text-amber-400 fill-amber-400;
+}
+
+.star-rating .star-empty {
+    @apply text-slate-300 dark:text-slate-600 fill-none;
+}

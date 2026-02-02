@@ -1,0 +1,189 @@
+{
+  "brand_identity": {
+    "name": "FreeStays",
+    "mission": "Democratizing luxury travel with zero commissions and free stays.",
+    "personality": {
+      "archetype": "The Modern Concierge",
+      "traits": ["Trustworthy", "Generous", "Seamless", "Premium", "Transparent"],
+      "voice": "Professional yet inviting. We don't sell rooms; we unlock experiences."
+    },
+    "visual_language": {
+      "theme": "Modern Luxury meets Digital Efficiency",
+      "core_concept": "The Golden Ticket",
+      "metaphor": "Unlocking doors (keys, cards, open spaces)"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Playfair Display, serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-bold tracking-tight leading-tight",
+      "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body_lg": "text-lg md:text-xl leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "caption": "text-sm text-muted-foreground uppercase tracking-widest"
+    },
+    "usage_rules": [
+      "Use Playfair Display for all Section Headings and Hero Titles to evoke luxury.",
+      "Use Manrope for all UI elements, forms, buttons, and long-form text for readability.",
+      "Never use Playfair Display for body text smaller than 20px.",
+      "Use uppercase + wide tracking for labels (e.g., 'DESTINATIONS', 'OFFERS')."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0F172A",
+        "foreground": "#F8FAFC",
+        "description": "Deep Ocean Blue - Used for primary actions, headers, and branding."
+      },
+      "secondary": {
+        "DEFAULT": "#F1F5F9",
+        "foreground": "#0F172A",
+        "description": "Soft Cloud - Used for secondary buttons and backgrounds."
+      },
+      "accent": {
+        "DEFAULT": "#D4AF37",
+        "foreground": "#FFFFFF",
+        "description": "Metallic Gold - Used for 'FreeStays Pass', premium badges, and high-value highlights."
+      },
+      "success": {
+        "DEFAULT": "#10B981",
+        "foreground": "#FFFFFF",
+        "description": "Emerald - Used for 'Free Room' tags, discounts, and success states."
+      },
+      "background": {
+        "light": "#FAFAF9",
+        "dark": "#020617",
+        "paper": "#FFFFFF"
+      },
+      "text": {
+        "primary": "#1E293B",
+        "secondary": "#64748B",
+        "muted": "#94A3B8"
+      }
+    },
+    "gradients": {
+      "gold_rush": "bg-gradient-to-r from-[#D4AF37] via-[#FCD34D] to-[#D4AF37]",
+      "ocean_depth": "bg-gradient-to-b from-[#0F172A] to-[#1E293B]",
+      "glass_surface": "bg-white/10 backdrop-blur-md border-white/20"
+    }
+  },
+  "layout_system": {
+    "container": {
+      "max_width": "max-w-7xl",
+      "padding": "px-4 md:px-8 lg:px-12",
+      "center": "mx-auto"
+    },
+    "spacing": {
+      "section_gap": "py-20 md:py-32",
+      "element_gap": "gap-6 md:gap-8",
+      "internal_padding": "p-6 md:p-8"
+    },
+    "grids": {
+      "bento_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[300px]",
+      "feature_grid": "grid grid-cols-1 md:grid-cols-2 gap-12 items-center",
+      "card_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 rounded-full font-medium transition-all hover:scale-105 active:scale-95 shadow-lg hover:shadow-primary/25",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-12 px-8 rounded-full font-medium transition-all",
+      "outline": "border-2 border-primary text-primary hover:bg-primary/5 h-12 px-8 rounded-full font-medium transition-all",
+      "ghost": "hover:bg-accent/10 text-accent-foreground hover:text-accent h-10 px-4 rounded-full font-medium transition-all",
+      "gold": "bg-gradient-to-r from-yellow-500 to-amber-600 text-white hover:from-yellow-400 hover:to-amber-500 h-12 px-8 rounded-full font-bold shadow-lg shadow-amber-500/20 transition-all hover:scale-105"
+    },
+    "cards": {
+      "base": "bg-card text-card-foreground rounded-2xl border border-border/50 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden",
+      "glass": "bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 shadow-2xl rounded-2xl",
+      "interactive": "group cursor-pointer relative overflow-hidden rounded-2xl"
+    },
+    "inputs": {
+      "base": "h-12 rounded-xl border-border/50 bg-background/50 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all",
+      "search": "h-14 pl-12 rounded-full border-0 shadow-lg bg-white/90 backdrop-blur-sm focus:ring-0 text-lg"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "soft": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "glow": "shadow-[0_0_50px_-12px_rgb(0,0,0,0.25)]",
+      "colored": "shadow-[0_20px_50px_-12px_rgba(16,185,129,0.25)]"
+    },
+    "borders": {
+      "subtle": "border border-slate-200 dark:border-slate-800",
+      "glass": "border border-white/20"
+    },
+    "radius": {
+      "default": "rounded-2xl",
+      "button": "rounded-full",
+      "image": "rounded-3xl"
+    }
+  },
+  "motion": {
+    "transitions": {
+      "default": "transition-all duration-300 ease-out",
+      "slow": "transition-all duration-700 ease-in-out"
+    },
+    "animations": {
+      "fade_in_up": "animate-in fade-in slide-in-from-bottom-8 duration-700",
+      "scale_in": "animate-in zoom-in duration-500",
+      "hover_lift": "hover:-translate-y-2 transition-transform duration-300"
+    }
+  },
+  "image_strategy": {
+    "style": "High-end, cinematic, warm lighting, human-centric but not staged.",
+    "overlays": "Use subtle gradient overlays (black/0 to black/60) for text readability on hero images.",
+    "radius": "Always use rounded-2xl or rounded-3xl for images.",
+    "aspect_ratios": {
+      "hero": "aspect-[21/9] or h-[80vh]",
+      "card": "aspect-[4/3]",
+      "portrait": "aspect-[3/4]"
+    },
+    "curated_urls": {
+      "hero_luxury": "https://images.pexels.com/photos/13722872/pexels-photo-13722872.jpeg",
+      "resort_pool": "https://images.pexels.com/photos/2227774/pexels-photo-2227774.jpeg",
+      "city_hotel": "https://images.pexels.com/photos/35142405/pexels-photo-35142405.jpeg",
+      "family_vacation": "https://images.pexels.com/photos/3754595/pexels-photo-3754595.jpeg",
+      "couple_sunset": "https://images.pexels.com/photos/660549/pexels-photo-660549.jpeg"
+    }
+  },
+  "page_specific_rules": {
+    "home": {
+      "hero": "Full-width video or high-res slider. Search bar MUST float over the hero image.",
+      "value_prop": "Use large icons and bold typography. Highlight '0% Commission' and 'Free Stays'.",
+      "destinations": "Use a Bento Grid layout for featured destinations."
+    },
+    "search_results": {
+      "layout": "Split view: List on Left (60%), Map on Right (40%) for desktop. Stacked for mobile.",
+      "cards": "Horizontal cards with image on left, details on right. Price must be prominent."
+    },
+    "hotel_detail": {
+      "gallery": "Masonry grid or large carousel.",
+      "booking_widget": "Sticky sidebar on desktop. Bottom sheet on mobile."
+    },
+    "dashboard": {
+      "layout": "Sidebar navigation. Card-based layout for content.",
+      "stats": "Use large numbers and simple charts."
+    }
+  },
+  "accessibility_checklist": [
+    "Ensure text contrast ratio is at least 4.5:1.",
+    "All images must have alt text.",
+    "Interactive elements must have focus states.",
+    "Use semantic HTML (header, main, footer, article, section)."
+  ],
+  "instructions_to_main_agent": [
+    "1. REFINE THE THEME: Update tailwind.config.js with the new color palette and font families.",
+    "2. MODERNIZE COMPONENTS: Update the Shadcn components in /components/ui to match the 'rounded-2xl' and 'glass' aesthetic. Remove default sharp corners.",
+    "3. IMPLEMENT LAYOUTS: Rewrite the Homepage to use the new Hero and Bento Grid layouts.",
+    "4. ENHANCE MICRO-INTERACTIONS: Add hover states, scroll animations, and page transitions using Framer Motion or CSS animations.",
+    "5. ENSURE CONSISTENCY: Apply the same header/footer and typography scale across ALL pages.",
+    "6. USE DATA-TESTID: Add data-testid attributes to all interactive elements for testing.",
+    "7. DO NOT BREAK FUNCTIONALITY: Ensure the booking flow and search logic remain intact while upgrading the UI."
+  ]
+}

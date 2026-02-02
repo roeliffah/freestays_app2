@@ -1,0 +1,1 @@
+# Freestays CMS Module
